@@ -1,0 +1,31 @@
+# Project: Capitulo5
+# Makefile created by Dev-C++ 5.11
+
+CPP      = g++.exe
+CC       = gcc.exe
+WINDRES  = windres.exe
+OBJ      = cap5main.o cap5.o
+LINKOBJ  = cap5main.o cap5.o
+LIBS     = -L"C:/Users/ADMINARCH/Dev-Cpp/MinGW64/lib" -L"C:/Users/ADMINARCH/Dev-Cpp/MinGW64/x86_64-w64-mingw32/lib" -static-libgcc
+INCS     = -I"C:/Users/ADMINARCH/Dev-Cpp/MinGW64/include" -I"C:/Users/ADMINARCH/Dev-Cpp/MinGW64/x86_64-w64-mingw32/include" -I"C:/Users/ADMINARCH/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include"
+CXXINCS  = -I"C:/Users/ADMINARCH/Dev-Cpp/MinGW64/include" -I"C:/Users/ADMINARCH/Dev-Cpp/MinGW64/x86_64-w64-mingw32/include" -I"C:/Users/ADMINARCH/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include" -I"C:/Users/ADMINARCH/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include/c++"
+BIN      = Capitulo5.exe
+CXXFLAGS = $(CXXINCS) 
+CFLAGS   = $(INCS) 
+RM       = rm.exe -f
+
+.PHONY: all all-before all-after clean clean-custom
+
+all: all-before $(BIN) all-after
+
+clean: clean-custom
+	${RM} $(OBJ) $(BIN)
+
+$(BIN): $(OBJ)
+	$(CPP) $(LINKOBJ) -o $(BIN) $(LIBS)
+
+cap5main.o: cap5main.cpp
+	$(CPP) -c cap5main.cpp -o cap5main.o $(CXXFLAGS)
+
+cap5.o: cap5.cpp
+	$(CPP) -c cap5.cpp -o cap5.o $(CXXFLAGS)
